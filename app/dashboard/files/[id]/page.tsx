@@ -8,7 +8,7 @@ const ChatToFilePage = async ({
 }: {
   params: { id: string };
 }) => {
-  auth().protect();
+  await auth.protect();
   const { userId } = await auth();
 
   const ref = await adminDb
