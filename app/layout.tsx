@@ -32,15 +32,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en">
-        <body
-          className={`min-h-screen h-screen overflow-hidden flex flex-col ${inter.variable} ${oldStandardTT.variable} ${merriweather.variable}`}
-        >
+    <html lang="en">
+      <body
+        className={`min-h-screen h-screen overflow-hidden flex flex-col ${inter.variable} ${oldStandardTT.variable} ${merriweather.variable}`}
+      ><ClerkProvider>
           {children}
           <Toaster />
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider></body>
+    </html>
   );
 }
