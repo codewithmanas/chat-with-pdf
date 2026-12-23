@@ -3,12 +3,18 @@ import { adminDb } from "@/firebaseAdmin";
 import { auth } from "@clerk/nextjs/server";
 import React from "react";
 
-const ChatToFilePage = async ({
-  params: { id },
-}: {
-  params: { id: string };
-}) => {
-  auth().protect();
+const ChatToFilePage = async (
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) => {
+  const params = await props.params;
+
+  const {
+    id
+  } = params;
+
+  await auth.protect();
   const { userId } = await auth();
 
   const ref = await adminDb

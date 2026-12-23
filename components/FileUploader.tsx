@@ -56,7 +56,7 @@ const FileUploader = () => {
   );
 
   const statusIcons: {
-    [key in StatusText]: JSX.Element;
+    [key in StatusText]: React.JSX.Element;
   } = {
     [StatusText.UPLOADING]: <RocketIcon className="h-20 w-20 text-amber-600" />,
     [StatusText.UPLOADED]: (
